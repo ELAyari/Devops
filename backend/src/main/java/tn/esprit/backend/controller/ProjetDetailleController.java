@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/projet-detaille")
 @AllArgsConstructor
-@CrossOrigin("http://localhost:8082")
+@CrossOrigin(originPatterns = "http://*:8082")
 public class ProjetDetailleController {
 
     IProjetDetailleService projetDetailleService;
