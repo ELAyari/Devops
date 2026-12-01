@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 public class EquipeDTO {
     private Long id;
     private String nom;
-    private String description;
+    private String specialite;
     private Long entrepriseId;
 }

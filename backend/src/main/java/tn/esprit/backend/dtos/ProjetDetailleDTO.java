@@ -4,14 +4,16 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class ProjetDetailleDTO {
     private Long id;
-    private String titre;
     private String description;
-    private String dateDebut;
-    private String dateFin;
+    private String technologie;
+    private Double coutProvisoire;
+    private LocalDate dateDebut;
     private Long projetId;
 }

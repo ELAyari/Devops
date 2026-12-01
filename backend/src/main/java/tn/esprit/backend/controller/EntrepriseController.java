@@ -18,21 +18,21 @@ public class EntrepriseController {
 
     @PostMapping("/add")
     public EntrepriseDTO addEntreprise(@RequestBody EntrepriseDTO entrepriseDTO) {
-        Entreprise entreprise = new Entreprise();
+        tn.esprit.backend.entity.Entreprise entreprise = new tn.esprit.backend.entity.Entreprise();
         entreprise.setId(entrepriseDTO.getId());
         entreprise.setNom(entrepriseDTO.getNom());
         entreprise.setAdresse(entrepriseDTO.getAdresse());
-        Entreprise saved = entrepriseService.addEntreprise(entreprise);
+        tn.esprit.backend.entity.Entreprise saved = entrepriseService.addEntreprise(entreprise);
         return new EntrepriseDTO(saved.getId(), saved.getNom(), saved.getAdresse());
     }
 
     @PutMapping("/update")
     public EntrepriseDTO updateEntreprise(@RequestBody EntrepriseDTO entrepriseDTO) {
-        Entreprise entreprise = new Entreprise();
+        tn.esprit.backend.entity.Entreprise entreprise = new tn.esprit.backend.entity.Entreprise();
         entreprise.setId(entrepriseDTO.getId());
         entreprise.setNom(entrepriseDTO.getNom());
         entreprise.setAdresse(entrepriseDTO.getAdresse());
-        Entreprise updated = entrepriseService.updateEntreprise(entreprise);
+        tn.esprit.backend.entity.Entreprise updated = entrepriseService.updateEntreprise(entreprise);
         return new EntrepriseDTO(updated.getId(), updated.getNom(), updated.getAdresse());
     }
 
