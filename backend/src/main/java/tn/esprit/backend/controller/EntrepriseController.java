@@ -18,22 +18,12 @@ public class EntrepriseController {
 
     @PostMapping("/add")
     public EntrepriseDTO addEntreprise(@RequestBody EntrepriseDTO entrepriseDTO) {
-        tn.esprit.backend.entity.Entreprise entreprise = new tn.esprit.backend.entity.Entreprise();
-        entreprise.setId(entrepriseDTO.getId());
-        entreprise.setNom(entrepriseDTO.getNom());
-        entreprise.setAdresse(entrepriseDTO.getAdresse());
-        tn.esprit.backend.entity.Entreprise saved = entrepriseService.addEntreprise(entreprise);
-        return new EntrepriseDTO(saved.getId(), saved.getNom(), saved.getAdresse());
+        return EntrepriseDTO.fromEntity(entrepriseService.addEntreprise(entrepriseDTO.toEntity()));
     }
 
     @PutMapping("/update")
     public EntrepriseDTO updateEntreprise(@RequestBody EntrepriseDTO entrepriseDTO) {
-        tn.esprit.backend.entity.Entreprise entreprise = new tn.esprit.backend.entity.Entreprise();
-        entreprise.setId(entrepriseDTO.getId());
-        entreprise.setNom(entrepriseDTO.getNom());
-        entreprise.setAdresse(entrepriseDTO.getAdresse());
-        tn.esprit.backend.entity.Entreprise updated = entrepriseService.updateEntreprise(entreprise);
-        return new EntrepriseDTO(updated.getId(), updated.getNom(), updated.getAdresse());
+        return EntrepriseDTO.fromEntity(entrepriseService.updateEntreprise(entrepriseDTO.toEntity()));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -43,15 +33,13 @@ public class EntrepriseController {
 
     @GetMapping("/get/{id}")
     public EntrepriseDTO getEntrepriseById(@PathVariable Long id) {
-        return entrepriseService.getEntrepriseById(id)
-                .map(e -> new EntrepriseDTO(e.getId(), e.getNom(), e.getAdresse()))
-                .orElseThrow();
+        return EntrepriseDTO.fromEntity(entrepriseService.getEntrepriseById(id));
     }
 
     @GetMapping("/all")
     public List<EntrepriseDTO> getAllEntreprises() {
         return entrepriseService.getAllEntreprises().stream()
-                .map(e -> new EntrepriseDTO(e.getId(), e.getNom(), e.getAdresse()))
+                .map(EntrepriseDTO::fromEntity)
                 .collect(Collectors.toList());
     }
 }

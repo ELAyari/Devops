@@ -18,20 +18,12 @@ public class ProjetController {
 
     @PostMapping("/add")
     public ProjetDTO addProjet(@RequestBody ProjetDTO projetDTO) {
-        tn.esprit.backend.entity.Projet projet = new tn.esprit.backend.entity.Projet();
-        projet.setId(projetDTO.getId());
-        projet.setSujet(projetDTO.getSujet());
-        tn.esprit.backend.entity.Projet saved = projetService.addProjet(projet);
-        return new ProjetDTO(saved.getId(), saved.getSujet());
+        return ProjetDTO.fromEntity(projetService.addProjet(projetDTO.toEntity()));
     }
 
     @PutMapping("/update")
     public ProjetDTO updateProjet(@RequestBody ProjetDTO projetDTO) {
-        tn.esprit.backend.entity.Projet projet = new tn.esprit.backend.entity.Projet();
-        projet.setId(projetDTO.getId());
-        projet.setSujet(projetDTO.getSujet());
-        tn.esprit.backend.entity.Projet updated = projetService.updateProjet(projet);
-        return new ProjetDTO(updated.getId(), updated.getSujet());
+        return ProjetDTO.fromEntity(projetService.updateProjet(projetDTO.toEntity()));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -41,15 +33,13 @@ public class ProjetController {
 
     @GetMapping("/get/{id}")
     public ProjetDTO getProjetById(@PathVariable Long id) {
-        return projetService.getProjetById(id)
-                .map(p -> new ProjetDTO(p.getId(), p.getSujet()))
-                .orElseThrow();
+        return ProjetDTO.fromEntity(projetService.getProjetById(id));
     }
 
     @GetMapping("/all")
     public List<ProjetDTO> getAllProjets() {
         return projetService.getAllProjets().stream()
-                .map(p -> new ProjetDTO(p.getId(), p.getSujet()))
+                .map(ProjetDTO::fromEntity)
                 .collect(Collectors.toList());
     }
 }
