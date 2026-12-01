@@ -2,10 +2,11 @@ package tn.esprit.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.backend.entity.Entreprise;
+import tn.esprit.backend.dtos.EntrepriseDTO;
 import tn.esprit.backend.service.IEntrepriseService;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/entreprise")
@@ -16,13 +17,23 @@ public class EntrepriseController {
     IEntrepriseService entrepriseService;
 
     @PostMapping("/add")
-    public Entreprise addEntreprise(@RequestBody Entreprise entreprise) {
-        return entrepriseService.addEntreprise(entreprise);
+    public EntrepriseDTO addEntreprise(@RequestBody EntrepriseDTO entrepriseDTO) {
+        Entreprise entreprise = new Entreprise();
+        entreprise.setId(entrepriseDTO.getId());
+        entreprise.setNom(entrepriseDTO.getNom());
+        entreprise.setAdresse(entrepriseDTO.getAdresse());
+        Entreprise saved = entrepriseService.addEntreprise(entreprise);
+        return new EntrepriseDTO(saved.getId(), saved.getNom(), saved.getAdresse());
     }
 
     @PutMapping("/update")
-    public Entreprise updateEntreprise(@RequestBody Entreprise entreprise) {
-        return entrepriseService.updateEntreprise(entreprise);
+    public EntrepriseDTO updateEntreprise(@RequestBody EntrepriseDTO entrepriseDTO) {
+        Entreprise entreprise = new Entreprise();
+        entreprise.setId(entrepriseDTO.getId());
+        entreprise.setNom(entrepriseDTO.getNom());
+        entreprise.setAdresse(entrepriseDTO.getAdresse());
+        Entreprise updated = entrepriseService.updateEntreprise(entreprise);
+        return new EntrepriseDTO(updated.getId(), updated.getNom(), updated.getAdresse());
     }
 
     @DeleteMapping("/delete/{id}")
@@ -31,12 +42,16 @@ public class EntrepriseController {
     }
 
     @GetMapping("/get/{id}")
-    public Entreprise getEntrepriseById(@PathVariable Long id) {
-        return entrepriseService.getEntrepriseById(id);
+    public EntrepriseDTO getEntrepriseById(@PathVariable Long id) {
+        return entrepriseService.getEntrepriseById(id)
+                .map(e -> new EntrepriseDTO(e.getId(), e.getNom(), e.getAdresse()))
+                .orElseThrow();
     }
 
     @GetMapping("/all")
-    public List<Entreprise> getAllEntreprises() {
-        return entrepriseService.getAllEntreprises();
+    public List<EntrepriseDTO> getAllEntreprises() {
+        return entrepriseService.getAllEntreprises().stream()
+                .map(e -> new EntrepriseDTO(e.getId(), e.getNom(), e.getAdresse()))
+                .collect(Collectors.toList());
     }
 }
